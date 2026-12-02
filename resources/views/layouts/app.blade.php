@@ -15,14 +15,11 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" aria-current="page" href="#">Konferencijos</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Kurti</a>
+                    <a class="nav-link" aria-current="page" href="{{ route('conferences.index') }}">Konferencijos</a>
                 </li>
             </ul>
             <form class="d-flex" role="search">
-                <button class="btn btn-outline-success" type="submit">Prisijungti</button>
+                <button class="btn btn-outline-light" type="submit">Prisijungti</button>
             </form>
         </div>
     </div>
