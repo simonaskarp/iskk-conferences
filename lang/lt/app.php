@@ -28,7 +28,8 @@ return [
         'cancel' => 'Atšaukti'
     ],
     'index_module' => [
-        'title' => 'Konferencijų sąrašas'
+        'title' => 'Konferencijų sąrašas',
+        'empty' => 'Konferencijų šiuo metu nėra'
     ],
     'title' => [
         'index' => 'Konferencijos',

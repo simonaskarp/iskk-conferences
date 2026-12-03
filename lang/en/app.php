@@ -28,7 +28,8 @@ return [
         'cancel' => 'Cancel'
     ],
     'index_module' => [
-        'title' => 'List of Conferences'
+        'title' => 'List of Conferences',
+        'empty' => 'No Conferences Found',
     ],
     'title' => [
         'index' => 'Conferences',
