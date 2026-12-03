@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Conferences')
+@section('title', __('app.title.index'))
 
 @section('content')
     <div class="container pb-3">
-        <h1>List of Conferences</h1>
+        <h1>{{ __('app.index_module.title') }}</h1>
         @auth
-            <a href="{{ route('conferences.create') }}" class="btn btn-success">Create</a>
+            <a href="{{ route('conferences.create') }}" class="btn btn-success">{{ __('app.button.create') }}</a>
         @endauth
     </div>
 
@@ -17,24 +17,22 @@
             <p>{{ $conference->date }}</p>
             <p>{{ $conference->address }}</p>
             <div class="d-flex gap-2 align-items-center">
-                <a href="{{ route('conferences.show', ['conference' => $conference->id]) }}" class="btn btn-outline-info">View</a>
+                <a href="{{ route('conferences.show', ['conference' => $conference->id]) }}" class="btn btn-outline-info">{{ __('app.button.view') }}</a>
                 @auth
-                    <a href="{{ route('conferences.edit', ['conference' => $conference->id]) }}" class="btn btn-outline-warning">Edit</a>
-{{--                    <form action="{{ route('conferences.destroy', ['conference' => $conference->id]) }}" method="POST">--}}
-{{--                        @csrf--}}
-{{--                        @method('DELETE')--}}
-{{--                        <button type="submit" class="btn btn-outline-danger">Delete</button>--}}
-{{--                    </form>--}}
-                    <button
-                        type="button"
-                        class="btn btn-outline-danger js-delete-btn"
-                        data-bs-toggle="modal"
-                        data-bs-target="#deleteConfirmModal"
-                        data-action="{{ route('conferences.destroy', ['conference' => $conference->id]) }}"
-                        data-title="{{ $conference->title }}"
+                    <a href="{{ route('conferences.edit', ['conference' => $conference->id]) }}" class="btn btn-outline-warning">{{ __('app.button.edit') }}</a>
+                    <form
+                        action="{{ route('conferences.destroy', ['conference' => $conference->id]) }}"
+                        method="POST"
+                        class="m-0 js-delete-form"
+                        data-title="{{ __('app.layout.sweetalert.confirm_delete_title') }}"
+                        data-text="{{ __('app.layout.sweetalert.confirm_delete_text', ['title' => $conference->title]) }}"
+                        data-confirm="{{ __('app.button.confirm_delete') }}"
+                        data-cancel="{{ __('app.button.cancel') }}"
                     >
-                        Delete
-                    </button>
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger">{{ __('app.button.delete') }}</button>
+                    </form>
                 @endauth
             </div>
         </div>

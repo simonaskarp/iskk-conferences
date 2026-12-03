@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreConferenceRequest;
 use App\Models\Conference;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 
 class ConferencesController extends Controller
 {
@@ -33,7 +34,9 @@ class ConferencesController extends Controller
         $validated = $request->validated();
         $conferenceItem = $conference->create($validated);
 
-        return redirect()->route('conferences.show', ['conference' => $conferenceItem]);
+        return redirect()
+            ->route('conferences.show', ['conference' => $conferenceItem])
+            ->with('success', __('app.layout.sweetalert.conference_created'));
     }
 
     /**
@@ -62,7 +65,9 @@ class ConferencesController extends Controller
         $conference->fill($validated);
         $conference->save();
 
-        return redirect()->route('conferences.show', ['conference' => $conference->id]);
+        return redirect()
+            ->route('conferences.show', ['conference' => $conference->id])
+            ->with('success', __('app.layout.sweetalert.conference_updated'));
     }
 
     /**
@@ -73,6 +78,8 @@ class ConferencesController extends Controller
         $conference = (new Conference())->findOrFail($id);
         $conference->delete();
 
-        return redirect()->route('conferences.index');
+        return redirect()
+            ->route('conferences.index')
+            ->with('success', __('app.layout.sweetalert.conference_deleted'));
     }
 }

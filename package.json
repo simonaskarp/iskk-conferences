@@ -83,6 +83,7 @@
         "string-width": "^4.2.3",
         "strip-ansi": "^6.0.1",
         "supports-color": "^8.1.1",
+        "sweetalert2": "^11.26.26",
         "tapable": "^2.3.4",
         "tinyglobby": "^0.2.17",
         "tree-kill": "^1.2.2",

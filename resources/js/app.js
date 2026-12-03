@@ -7,6 +7,8 @@ import flatpickr from "flatpickr";
 // Import all of Bootstrap’s JS
 import * as bootstrap from 'bootstrap'
 
+import Swal from 'sweetalert2';
+
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll('.flatpickr').forEach(el => flatpickr(el));
 
@@ -20,19 +22,34 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    const deleteModal = document.getElementById('deleteConfirmModal');
-    const deleteForm = document.getElementById('delete-confirm-form');
-    const deleteTitle = document.getElementById('delete-item-title');
-
-    if(deleteModal && deleteForm) {
-        deleteModal.addEventListener('show.bs.modal', (event) => {
-            const triggerBtn = event.relatedTarget;
-            if(!triggerBtn) return;
-
-            deleteForm.action = triggerBtn.getAttribute('data-action') || '';
-            if(deleteTitle) {
-                deleteTitle.textContent = triggerBtn.getAttribute('data-title') || '';
-            }
+    const flashSuccess = document.getElementById('flash-success');
+    if(flashSuccess) {
+        Swal.fire({
+            icon: 'success',
+            title: flashSuccess.getAttribute('data-title') || 'Success!',
+            text: flashSuccess.getAttribute('data-message'),
+            timer: 2500,
+            showConfirmButton: false
         });
     }
+
+    document.querySelectorAll('.js-delete-form').forEach(form => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            Swal.fire({
+                title: form.getAttribute('data-title'),
+                text: form.getAttribute('data-text'),
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                confirmButtonText: form.getAttribute('data-confirm'),
+                cancelButtonText: form.getAttribute('data-cancel')
+            }).then((result) => {
+                if(result.isConfirmed) {
+                    form.submit();
+                }
+            });
+        });
+    });
 });
